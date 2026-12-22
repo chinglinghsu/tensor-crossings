@@ -1,5 +1,5 @@
 Lean (version 4.29.0, x86_64-w64-windows-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
-SHA256 b3bc34c98050592165725edeea4dff706315d9521675145c9f513f22711260af
+SHA256 6efb25706ff86b0505ff77192698794879ddd073b04cb84aecb01f4d791a57ed
 'Crossing.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Crossing.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Crossing.widthBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,4 +24,5 @@ SHA256 b3bc34c98050592165725edeea4dff706315d9521675145c9f513f22711260af
 'Crossing.fieldBound' depends on axioms: [propext, Quot.sound]
 PASS: 22 declarations and dependency reports
 Negative control rejected: slotCount 8*H^3*D -> 7*H^3*D
+Negative control rejected: near 101*s -> 99*s
 Negative control rejected: margins 1633*6931 -> 1600*6931

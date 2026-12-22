@@ -1,5 +1,5 @@
 import Init
-/- Conditional certificates for Crossing v0.4. No external libraries. -/
+/- Conditional certificates for Crossing v0.7. No external libraries. -/
 namespace Crossing
 open Lean.Grind Lean.Grind.OrderedRing Lean.Grind.Field.IsOrdered
 set_option maxHeartbeats 1500000
@@ -74,17 +74,22 @@ theorem costBudget (H b n k : F) (hb : 0 ≤ b) (height : H*b ≤ n*n)
 
 -- A ceiling window for b near n^(3/4), m=n^(3/4), a=n^(1/4).
 theorem near (n s m a b c r k : F)
-    (am : a*m = n) (ms : m*m = s*n) (ha : 20 ≤ a) (hm : 1 ≤ m)
+    (am : a*m = n) (ms : m*m = s*n) (ha : 20 ≤ a) (cube : m = a*a*a)
     (lo : m ≤ b) (hi : b ≤ m+1)
     (width : r*n ≤ c*n*n + 50*(s*n+b*b)) (cost : k*b ≤ 50*n*n) :
-    1 ≤ b ∧ 10*b ≤ n ∧ r ≤ c*n + 250*s ∧ k ≤ 50*n*a := by
+    1 ≤ b ∧ 10*b ≤ n ∧ r ≤ c*n + 101*s ∧ k ≤ 50*n*a := by
+  have aa := mul_le_mul_of_nonneg_right ha (show 0 ≤ a by grind)
+  have aa20 : 400 ≤ a*a := by grind
+  have aaa := mul_le_mul_of_nonneg_right aa20 (show 0 ≤ a by grind)
+  have hm : 8000 ≤ m := by grind
   have mp : 0 < m := by grind
   have np : 0 < n := by have := mul_pos (show 0 < a by grind) mp; grind
   have ub : b ≤ 2*m := by grind
   have h := mul_le_mul_of_nonneg_right ha (show 0 ≤ m by grind)
-  have p := mul_le_mul_of_nonneg_left ub (show 0 ≤ b by grind)
-  have q := mul_le_mul_of_nonneg_right ub (show 0 ≤ 2*m by grind)
-  have d : b*b ≤ 4*(s*n) := by rw [← ms]; grind
+  have p := mul_le_mul_of_nonneg_left hi (show 0 ≤ b by grind)
+  have q := mul_le_mul_of_nonneg_right hi (show 0 ≤ m+1 by grind)
+  have z := mul_le_mul_of_nonneg_right hm (show 0 ≤ m by grind)
+  have d : 50*(b*b) ≤ 51*(s*n) := by rw [← ms]; grind
   refine ⟨by grind, by grind, ?_, ?_⟩
   · apply (mul_le_mul_iff_of_pos_right np).mp
     grind

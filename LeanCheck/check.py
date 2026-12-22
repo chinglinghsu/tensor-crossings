@@ -35,6 +35,7 @@ print("PASS: 22 declarations and dependency reports")
 # Deliberately false statements. The changed files are temporary.
 with tempfile.TemporaryDirectory() as work:
     for name,old,new in [("slotCount","8*H^3*D","7*H^3*D"),
+                         ("near","101*s","99*s"),
                          ("margins","1633*6931","1600*6931")]:
         i=src.index(old,src.index("theorem "+name))
         f=Path(work)/"Negative.lean"
@@ -42,5 +43,5 @@ with tempfile.TemporaryDirectory() as work:
         neg=run(str(f))
         number=src[:i].count("\n")+1
         require(neg.returncode != 0 and any("Negative.lean:"+str(j)+":" in neg.stdout
-                for j in range(number,number+10)) and "error" in neg.stdout, neg.stdout)
+                for j in range(number,number+22)) and "error" in neg.stdout, neg.stdout)
         print("Negative control rejected:",name,old,"->",new)

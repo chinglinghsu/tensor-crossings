@@ -2,11 +2,11 @@
 
 [![Reproduce](https://github.com/chinglinghsu/tensor-crossings/actions/workflows/check.yml/badge.svg)](https://github.com/chinglinghsu/tensor-crossings/actions/workflows/check.yml)
 
-Reproducibility materials for Ching-Ling Hsu, *Polynomial Cancellation for Tensor Crossings via Multispecies Fermions*, version 0.5. The mathematical statements checked here are unchanged from version 0.4.
+Reproducibility materials for Ching-Ling Hsu, *Polynomial Cancellation for Tensor Crossings via Multispecies Fermions*, version 0.7. Corollary 2 now uses 101 in place of 250 for the square-root correction.
 
 ## Finite calculations
 
-From the repository root, use Python 3.9 or newer with the standard library. Run without optimization so that assertions remain active.
+From the repository root, use Python 3.9 or newer with the standard library. On Windows, Python 3.12.10 took about 10 seconds on an Intel Core i3-9100F for the original seven cases and auxiliary checks. Run without optimization so that assertions remain active.
 
 ```sh
 python verify.py > actual.csv 2> actual.txt
@@ -26,7 +26,7 @@ lean Crossing.lean
 python check.py
 ```
 
-The second command checks the source. The Python driver additionally inspects dependencies for 22 declarations and requires two deliberately incorrect variants to fail. See [assumptions and notation](LeanCheck/README.md) and the [sample transcript](LeanCheck/verification.txt). The proofs cover selected implications given the grouped expansion, coefficient bounds and analytic inputs. They do not formalize the fermionic identity or prove the full theorem end to end.
+The second command checks the source. The Python driver additionally inspects dependencies for 22 declarations and requires three deliberately incorrect variants to fail. See [assumptions and notation](LeanCheck/README.md) and the [sample transcript](LeanCheck/verification.txt). The proofs cover selected implications given the grouped expansion, coefficient bounds and analytic inputs. They do not formalize the fermionic identity or prove the full theorem end to end.
 
 ## Reproducibility
 
