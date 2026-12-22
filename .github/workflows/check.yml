@@ -1,0 +1,32 @@
+name: Reproduce
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare exact results and cutoff counts
+        run: |
+          python3 --version
+          python3 verify.py > actual.csv 2> actual.txt
+          diff -u results.csv actual.csv
+          diff -u checks.txt actual.txt
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Lean release and run proofs
+        working-directory: LeanCheck
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.29.0/lean-4.29.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "089f7e513ed3e9436d191f4986330c0b53809c86b5997f5eb7f25550c374fa48  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          python3 check.py "$RUNNER_TEMP/lean-4.29.0-linux/bin/lean"
